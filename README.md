@@ -10,7 +10,7 @@ A minimalist weekly planner built with the BMAD method — designed to feel like
 
 ## Overview
 
-Vela is an extremely minimalist weekly planner inspired by the clean, paper-like aesthetic of Tweek.so. There are no complex menus, no clutter, no generic to-do-app chrome — just a week, laid out the way you'd sketch it on paper.
+Vela is an extremely minimalist weekly planner built around a clean, paper-like aesthetic. There are no complex menus, no clutter, no generic to-do-app chrome — just a week, laid out the way you'd sketch it on paper.
 
 What makes this project interesting isn't just the app itself, but *how* it was built: entirely through an AI coding assistant, guided by the **BMAD method** (Business, Management, Architecture, Development) — a framework that assigns the AI strict, well-defined personas instead of letting it improvise. The result was a 17-Epic product lifecycle completed without the usual "AI forgets the architecture three prompts in" problem.
 
@@ -92,7 +92,7 @@ The project moved through 17 Epics across three broad phases:
 
 **Phase 2 — Core functionality (Epics 6–10).** A `useTasks.js` hook synced state to `localStorage`. A `@tiptap/react`-based modal was added for rich task notes. The standout feature here was automatic rollover: the Product Owner persona required that incomplete tasks from past days never get silently lost — they now move to "Today" automatically whenever the app loads.
 
-**Phase 3 — Polish and micro-interactions (Epics 11–17).** This is where BMAD's value showed most clearly. Rather than a vague "make it feel like Tweek" instruction, each UI refinement got its own implementation plan and updated BMAD artifacts:
+**Phase 3 — Polish and micro-interactions (Epics 11–17).** This is where BMAD's value showed most clearly. Rather than a vague "make it feel more refined" instruction, each UI refinement got its own implementation plan and updated BMAD artifacts:
 
 - Hover-to-reveal completion checks, replacing standard HTML checkboxes
 - Pill-style colored tasks (rounded corners, no underline) instead of plain colored text
