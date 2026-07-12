@@ -1,92 +1,144 @@
-# Yapay Zeka ile Kod Yazmanın Gerçek Yüzü: BMAD Yöntemi ve Vela Uygulaması
+# Vela
 
-Hepimizin başına gelmiştir: Aklınızda harika bir uygulama fikri var, hemen bilgisayarın başına geçip favori yapay zeka aracınızı (ChatGPT, Claude vs.) açıyorsunuz. İlk komutu (prompt) veriyorsunuz: *"Bana şık bir planlayıcı uygulaması yaz."* 
+A minimalist weekly planner built with the BMAD method — designed to feel like paper, not software.
 
-İlk 15-20 dakika her şey sihir gibi ilerler. Ekranda kodlar akar, butonlar yerleşir, işler yolundadır. Ancak birkaç ek özellik istemeye başladığınızda işin rengi değişir. Yapay zeka daha önce aldığınız mimari kararları unutur, CSS dosyaları arap saçına döner ve o güzelim proje bir anda "spagetti koda" dönüşür. Bir bakmışsınız, uygulamayı geliştirmeyi bırakmış, yapay zekanın saçmaladığı yerleri (halüsinasyonları) toparlamaya çalışıyorsunuz.
-
-Hadi itiraf edelim: Yapay zeka kod yazmayı çok kolaylaştırdı ama yazılım mimarisini ve disiplinini ortadan kaldırmadı. İşte tam bu noktada, AI destekli geliştirme süreçlerini bir kabus olmaktan çıkarıp profesyonel bir mühendislik sürecine dönüştüren o yöntem devreye giriyor: **BMad Metodu (Build More Architect Dreams).**
-
-Bu yazıda, BMad'in ne olduğunu anlatacak ve bu yöntemi kullanarak sıfırdan geliştirdiğimiz Tweek.so benzeri minimalist planlayıcı **Vela**'yı nasıl ayağa kaldırdığımızı adım adım inceleyeceğiz. (Üstelik projenin tamamını GitHub'a açtık, yazının sonunda kodları nasıl kurcalayacağınızı da bulabilirsiniz!)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Made with](https://img.shields.io/badge/made%20with-React%20%2B%20Vite-646CFF)
 
 ---
 
-## Yapay Zekaya Şapka Taktırmak: Nedir bu BMad?
+## Overview
 
-Yapay zekaya doğrudan kod yazdırmaya kalktığınızda, ondan aynı anda hem vizyoner bir ürün sahibi, hem titiz bir proje yöneticisi, hem mimar hem de geliştirici olmasını istersiniz. En gelişmiş modeller bile bu kadar yükü aynı anda taşıyamaz; kolaya kaçıp kötü mimari kararlar alırlar.
+Vela is an extremely minimalist weekly planner inspired by the clean, paper-like aesthetic of Tweek.so. There are no complex menus, no clutter, no generic to-do-app chrome — just a week, laid out the way you'd sketch it on paper.
 
-**BMad (Build More Architect Dreams)**, fikir aşamasından ajan tabanlı uygulamaya (agentic implementation) kadar tüm süreci kapsayan yapay zeka güdümlü bir geliştirme çerçevesidir (AI-driven development framework). Özelleştirilmiş AI ajanları, rehberli iş akışları ve akıllı planlama ile projenin karmaşıklığına adapte olur.
+What makes this project interesting isn't just the app itself, but *how* it was built: entirely through an AI coding assistant, guided by the **BMAD method** (Business, Management, Architecture, Development) — a framework that assigns the AI strict, well-defined personas instead of letting it improvise. The result was a 17-Epic product lifecycle completed without the usual "AI forgets the architecture three prompts in" problem.
 
-Pratikte BMad, projenizin içine `.md` (Markdown) dosyaları açarak yapay zekaya farklı "personalar" ve görevler atamanızı sağlar:
+If you want the full write-up on why LLMs tend to drift on larger builds and how persona-based context files solve that, see [How It Was Built](#how-it-was-built) below.
 
-- **Ürün Vizyonu ve Tasarım:** `po.md` (Product Owner) ve `ux-expert.md`. Uygulamanın ne olduğu ve nasıl görünmesi gerektiği burada yazar. 
-- **Yönetim ve İş Akışları:** `pm.md` (Project Manager). Geliştirme süreçlerini (Epic'leri ve Task'ları) takip eder. Yapay zekanın birinci adımı bitirmeden beşinci adıma atlamasını engeller.
-- **Mimari:** `architect.md`. Kullanılacak teknolojileri kilitler. *"React ve Vite kullanacaksın, Tailwind yok, sadece saf CSS!"* gibi katı kurallar buradadır.
-- **Geliştirme:** `dev.md`. Kodlama standartlarını belirler.
+## Features
 
-Böylece yapay zeka bir kod yazmadan önce bu dosyaları okur ve şunu düşünür: *"Bir mimar olarak bu yapıya nasıl yaklaşmalıyım? Bir UX uzmanı olarak bu tasarımı nasıl çizerim?"*
+- 📋 **Weekly grid** — a clean, borderless 7-day layout with a stacked weekend column to give weekdays more horizontal room
+- 🖱️ **Drag and drop** — reorder and move tasks between days with `@dnd-kit`
+- 📝 **Rich text notes** — expand any task into a full note editor powered by `@tiptap/react`
+- 🔁 **Automatic rollover** — unfinished tasks from past days move to "Today" automatically on load
+- 🎨 **Paper-like aesthetic** — off-white background, pastel accents, zero drop-shadows, thin hairline borders instead of boxes
+- ✨ **Micro-interactions** — hover-to-reveal completion checks, pill-style colored tasks, accordion-style column expansion on hover
+- 💾 **Local persistence** — everything is saved to `localStorage`, no backend required
 
----
+## Tech Stack
 
-## Vela'nın Hikayesi: Kağıt Hissiyatlı Bir Planlayıcı
+| Layer | Choice |
+|---|---|
+| Framework | React 18 + Vite |
+| Drag & drop | `@dnd-kit` |
+| Rich text | `@tiptap/react` |
+| Icons | `lucide-react` |
+| Styling | Vanilla CSS (no Tailwind, by design) |
+| Storage | Browser `localStorage` |
 
-Vela'yı tasarlarken hedefimiz çok netti: Gereksiz özelliklerden tamamen arındırılmış, ekrana değil de kağıda bakıyormuşsunuz hissi veren bir haftalık planlayıcı. BMAD yöntemini kullanarak projeyi 17 farklı "Epic" (geliştirme adımı) üzerinden ilerlettik.
+## Getting Started
 
-### 1. Vizyon ve Kurallar (Epic 1-5)
-Tek satır kod yazdırmadan önce, yapay zekaya BMAD dosyalarımızı oluşturttuk. **Architect** (Mimar) dosyamızda teknolojileri (Vite, React, `@dnd-kit`) sabitledik. Özellikle Tailwind kullanmasını yasakladık çünkü saf CSS ile mikro detaylara girmek istiyorduk. **UX Expert** dosyamızda ise renk paletini belirledik: *"Kırık beyaz arka plan, pastel renkler ve sıfır gölge (drop-shadow). Sadece ince, çizgili defter benzeri kenarlıklar kullanılacak."*
+### Prerequisites
 
-### 2. Alt Yapının Kurulması (Epic 6-10)
-Tasarım kuralları oturduktan sonra işin mantık kısmına geçtik. Tarayıcının yerel deposuyla (`localStorage`) konuşan bir `useTasks.js` hook'u yazdık. **Product Owner** (Ürün Sahibi) dosyasındaki şu kural çok önemliydi: *"Tamamlanmamış görevler asla geçmişte kalmamalı, uygulama açıldığında otomatik olarak 'Bugün' sekmesine devredilmeli."* Yapay zeka bu kuralı okuduğu için döngüyü tek seferde, hatasız kurdu.
+- Node.js 18+
+- npm
 
-### 3. Tweek Estetiği ve İnce Ayarlar (Epic 11-17)
-Projeyi asıl parlatan yer burası oldu. Sıradan ve sıkıcı HTML onay kutularını (checkbox) kaldırıp, sadece farenizle üzerine geldiğinizde beliren minimalist ikonlar ekledik. Renkli görevlerin alt çizgisini kaldırıp onlara hap (pill) butonu görünümü verdik.
-
-En çok uğraştığımız kısım **"Sınırsız Izgara"** tasarımıydı. Hafta içi günlerine daha çok yer açmak için Cumartesi ve Pazar'ı aynı sütun içine alt alta yerleştirdik. Sonra sütunlar arasındaki dikey çizgileri tamamen sildik. CSS Flexbox kullanarak, fareyle hangi günün üzerine gelirseniz o günün akordeon gibi hafifçe genişlemesini sağladık. **Project Manager** dosyamız tüm bu süreci adım adım takip ettiği için AI asla ne yaptığını unutmadı.
-
----
-
-## Kodları İnceleyin: Vela'yı Kendi Bilgisayarınızda Çalıştırın
-
-Eğer BMAD dosyalarının nasıl kurgulandığını ve uygulamanın son halini merak ediyorsanız, tüm projeyi açık kaynak olarak GitHub'a yükledik. 
-
-Hemen şimdi projeyi kendi bilgisayarınıza klonlayıp inceleyebilirsiniz:
+### Installation
 
 ```bash
-# 1. Projeyi bilgisayarınıza klonlayın
+# Clone the repository
 git clone https://github.com/ozcankasal/vela-app.git
-
-# 2. Klasörün içine girin
 cd vela-app
 
-# 3. Kütüphaneleri (bağımlılıkları) yükleyin
+# Install dependencies
 npm install
 
-# 4. Uygulamayı ayağa kaldırın!
+# Start the dev server
 npm run dev
 ```
-Bu adımları tamamladıktan sonra tarayıcınızda `http://localhost:5173` adresine giderek Vela'yı canlı olarak test edebilirsiniz. `.bmad-core/agents` klasörüne girip o bahsettiğimiz persona dosyalarını okumayı unutmayın!
 
----
+The app will be available at `http://localhost:5173`.
 
-## AI Destekli Geliştiriciler İçin Sahadan Tavsiyeler
+### Build for production
 
-Vela'yı geliştirirken edindiğimiz tecrübelerden yola çıkarak, kendi projelerinizde işinize yarayacak birkaç kritik ipucu:
+```bash
+npm run build
+```
 
-### Hangi Araçları Kullanmalı?
-- **LLM Seçimi:** Mimari kurmak ve büyük refactor (kod düzenleme) işleri için **Claude 3.5 Sonnet** şu an gerçekten rakipsiz. Ancak daha hızlı ve günlük işlerde **GPT-4o** da oldukça başarılı.
-- **IDE (Editör):** VS Code güzel ama yapay zekayı doğrudan projenizin içine gömen **Cursor** veya **Windsurf** gibi yeni nesil kod editörleri hayat kurtarıyor. BMAD dosyalarını bu editörlere okutmak çok daha kolay.
+## How It Was Built
 
-### Git ve Versiyon Kontrolü
-Yapay zeka çok hızlı kod üretir. Eğer düzenli commit atmazsanız, bozulan bir yeri geri getirmek eziyete dönüşür.
-- **Adım Adım Commit:** Yapay zekaya asla "Şu 5 özelliği birden ekle" demeyin. Her Epic veya özellik bittiğinde `git commit` atın.
-- **Prompt'ları Not Alın:** Hangi prompt'un hangi kodu ürettiğini ileride hatırlamak için, verdiğiniz prompt'u commit mesajının açıklamasına eklemeyi alışkanlık haline getirin.
-- **Branch (Dal) Kullanımı:** Yapay zekadan riskli bir iş istiyorsanız (örneğin tasarım düzenini baştan aşağı değiştirmek), bunu asla `main` dalında yapmayın. Hemen yeni bir branch açıp orada denemeler yapın.
+Vela was built entirely with an AI coding assistant guided by the **BMAD method**. If you've ever tried building a non-trivial, pixel-perfect web app purely through an LLM, you've likely run into the same wall: the model forgets scope, architecture, or design constraints within a few prompts, and the codebase slowly turns into a pile of inconsistent, disconnected pieces.
 
----
+BMAD addresses this by splitting the roles a model is normally forced to juggle at once — product owner, UX designer, software architect, developer — into separate, persistent context files (personas) inside the repository. Before writing any code, the AI reads these files and knows exactly which "hat" it's wearing.
 
-## Kapanış: Artık Birer Orkestra Şefiyiz
+Vela's repository was seeded with the following persona files under `.bmad-core/agents/`:
 
-Günün sonunda yapay zeka, yazılım mühendisliğini bitirmiyor; tam aksine onu bambaşka bir seviyeye taşıyor. Artık bütün gün amele gibi kod yazan (coder) insanlar değiliz. Bizler sistem tasarlayan, kuralları belirleyen ve farklı yapay zeka personalarından oluşan bir ekibi yöneten "Orkestra Şefleriyiz".
+| File | Role | What it enforced |
+|---|---|---|
+| `po.md` | Product Owner | The strict product vision — a paper-like, menu-free planner, deliberately kept away from typical to-do-app clutter |
+| `pm.md` | Project Manager | Epic and story tracking, preventing the AI from skipping ahead before finishing the current phase |
+| `architect.md` | Architect | The tech stack: React 18, Vite, `@dnd-kit` for drag-and-drop, and vanilla CSS instead of Tailwind |
+| `ux-expert.md` | UX Expert | The design system — off-white backgrounds (`#FAFAFA`), pastel accents, and thin gray (`#E0E0E0`) borders for the "paper" feel |
+| `dev.md` / `qa.md` | Developer / QA | Coding standards and testing conventions |
 
-BMAD çerçevesi, LLM'lerin o meşhur "odak kaybı" sorununu çözmek için elimizdeki en güçlü silah. Vela projesi de bu disiplinin ne kadar temiz, sağlam ve profesyonel sonuçlar doğurduğunun canlı bir kanıtı.
+The very first instruction given to the AI, before any code was written, was simple: *read and internalize the BMAD files first.*
 
-Bir sonraki projenizde hemen kod yazdırmaya başlamadan önce durun. Yapay zekanıza önce kim olması gerektiğini söyleyin. Aradaki farka inanamayacaksınız!
+### Development phases
+
+The project moved through 17 Epics across three broad phases:
+
+**Phase 1 — Foundations (Epics 1–5).** The Architect persona locked in the Vite + React setup and a pure flexbox 7-day grid. `@dnd-kit` was integrated for drag-and-drop between days. The UX persona's "paper-like" requirement kept the AI away from heavy drop-shadows or generic component-library styling, favoring thin `1px solid` borders that mimic ruled notebook lines instead.
+
+**Phase 2 — Core functionality (Epics 6–10).** A `useTasks.js` hook synced state to `localStorage`. A `@tiptap/react`-based modal was added for rich task notes. The standout feature here was automatic rollover: the Product Owner persona required that incomplete tasks from past days never get silently lost — they now move to "Today" automatically whenever the app loads.
+
+**Phase 3 — Polish and micro-interactions (Epics 11–17).** This is where BMAD's value showed most clearly. Rather than a vague "make it feel like Tweek" instruction, each UI refinement got its own implementation plan and updated BMAD artifacts:
+
+- Hover-to-reveal completion checks, replacing standard HTML checkboxes
+- Pill-style colored tasks (rounded corners, no underline) instead of plain colored text
+- A stacked weekend column (Saturday/Sunday sharing one column) to free up horizontal space for weekdays, with all vertical borders between columns removed
+- Pure-CSS accordion expansion, where hovering a day column flexes it wider and reveals truncated task text
+
+Because the Project Manager persona tracked every one of these Epics individually, the AI never lost track of what was done or what came next.
+
+## Reproducing This Approach
+
+Want to build something similar using an AI assistant and the BMAD method? Here's the practical path:
+
+**1. Scaffold the persona files** before writing any code:
+
+```bash
+mkdir vela && cd vela
+mkdir -p .bmad-core/agents
+touch .bmad-core/agents/{po,pm,architect,ux-expert,dev}.md
+```
+
+Ask your AI assistant to act as a "BMAD Master" and fill these files in with strict, specific rules for your project — the more concrete, the better.
+
+**2. Scaffold the app** and install the persona-mandated dependencies:
+
+```bash
+npx create-vite@latest ./ --template react
+npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities
+npm install @tiptap/react @tiptap/starter-kit @tiptap/extension-placeholder
+npm install lucide-react
+```
+
+**3. Drive development through the personas.** Example prompts:
+
+- *"Read the BMAD files in `.bmad-core/agents/`. Acting as PM, produce a `task.md` broken into Epics. Then, acting as Developer, implement Epic 1."*
+- *"We want a borderless grid — remove the vertical lines between day columns. First act as UX Expert and update the design rules, then apply the CSS changes as Developer."*
+
+**4. Iterate in small, well-defined Epics**, testing continuously with `npm run dev` and building for production with `npm run build` once a phase is complete.
+
+## Key Takeaways
+
+Three rules worth keeping in mind for any AI-assisted coding project:
+
+1. **Don't let the model improvise.** Write a requirements doc (`PRD.md`) and require the AI to read it before writing code.
+2. **Separate concerns explicitly.** Use persona files. For any UI change: UX persona updates the spec first, Developer persona implements it second.
+3. **Break work into micro-Epics.** Even something as small as "make the day-header border heavier" got its own Epic in this project. That granularity is what makes pixel-perfect output possible.
+
+## License
+
+MIT — see [LICENSE](LICENSE) for details.
