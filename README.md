@@ -1,122 +1,94 @@
-# Vela'yı İnşa Etmek: BMAD Çerçevesi ile Tasarlanmış Minimalist Bir Planlayıcı
+# Yapay Zeka Destekli Geliştirmenin Geleceği: BMAD Yöntemi ile Vela Uygulamasını Nasıl İnşa Ettim?
 
-Hiç tamamen bir Büyük Dil Modeli (LLM - Large Language Model) kullanarak karmaşık, piksel mükemmelliğinde bir web uygulaması oluşturmayı denediniz mi? Eğer denediyseniz, muhtemelen şu acı gerçekle yüzleşmişsinizdir: Yapay zeka, projenin kapsamını, mimarisini veya tasarım kısıtlamalarını çok hızlı bir şekilde unutur. Birkaç komut (prompt) sonrasında projeniz, birbirine uymayan kod parçalarından oluşan bir spagettiye dönüşür.
+Hepimiz oradaydık: Harika bir uygulama fikriyle bilgisayarın başına geçiyorsunuz, en sevdiğiniz LLM'i (Büyük Dil Modeli) açıyorsunuz ve hevesle ilk prompt'unuzu yazıyorsunuz: *"Bana harika bir planlayıcı uygulaması yap."*
 
-Bu yazı, Tweek.so'nun temiz ve kağıt benzeri estetiğinden ilham alarak geliştirdiğimiz, son derece minimalist bir haftalık planlayıcı olan **Vela**'nın hikayesidir. Ancak bu sadece bir uygulama geliştirme hikayesi değil; aynı zamanda **BMAD (Business, Management, Architecture, Development - İş, Yönetim, Mimari, Geliştirme)** metodolojisini kullanarak, yapay zekanın "halüsinasyon" görmesini ve kod tabanımızı bozmasını nasıl engellediğimizin hikayesidir.
+İlk 15 dakika bir mucize gibi hissettiriyor. Ekranınızda kodlar akıyor, bileşenler oluşuyor. Ancak birkaç iterasyon sonra işler çığrından çıkmaya başlıyor. Ajanınız (AI Agent) mimari kararları unutuyor, CSS sınıfları birbirine giriyor ve projeniz adeta bir 'spagetti kod' yığınına dönüşüyor. LLM "halüsinasyon" görüyor ve siz kendinizi uygulamanızı düzeltmek yerine yapay zekayı düzeltmeye çalışırken buluyorsunuz.
 
-Vela'yı, yapay zeka ajanımıza (AI agent) kesin ve katı personalar atayarak, tek bir hata bile yapmadan 17 Epic'lik bir ürün yaşam döngüsü boyunca başarıyla yönettik. İşte bunu nasıl başardığımız ve BMAD yöntemini bir sonraki yapay zeka destekli projenize nasıl uygulayabileceğiniz.
+Bu tanıdık geldi mi? Yalnız değilsiniz. Yapay zeka devrimi kod yazmayı demokratikleştirdi, ancak mimari disiplini ortadan kaldırmadı. İşte tam bu noktada, AI destekli yazılım geliştirmenin kurallarını yeniden yazan bir paradigma devreye giriyor: **BMAD (Business, Management, Architecture, Development).**
 
----
-
-## BMAD Yöntemi Nedir ve Neden Buna İhtiyacımız Var?
-
-Bir yapay zekaya sadece "Bana bir planlayıcı uygulama yap" dediğinizde, onu aynı anda hem Ürün Sahibi (Product Owner), hem UX Tasarımcısı, hem Yazılım Mimarı, hem de Junior Geliştirici olmaya zorlarsınız. Yapay zeka doğası gereği uzlaşmaya varır; özellikleri bir an önce ortaya çıkarmak için mimari kararları atlar, tasarımı varsayılan (ve genellikle çirkin) kütüphanelere bırakır.
-
-**BMAD yöntemi**, bu rolleri proje deponuz (repository) içinde fiziksel olarak ayrı bağlam dosyalarına (personalar) bölerek bu sorunu çözer. Yapay zeka her adımda hangi şapkayı takması gerektiğini bilir.
-
-Vela projesi için depomuzu şu markdown (.md) dosyalarıyla besledik:
-- **`po.md` (Ürün Sahibi - Product Owner):** Projenin katı vizyonunu dikte etti. *"Vela, karmaşık menüleri olmayan, kağıt benzeri, minimalist bir planlayıcı olmalıdır. Geleneksel yapılacaklar listesi uygulamalarının karmaşasından uzak durulacaktır."*
-- **`pm.md` (Proje Yöneticisi - Project Manager):** Epic'lerimizi ve Hikayelerimizi (Stories) takip etti. Yapay zekanın 2. aşamayı bitirmeden 5. aşamaya atlamasını engelledi.
-- **`architect.md` (Mimar):** Teknoloji yığınını zorunlu kıldı: React 18, Vite, Sürükle-Bırak için `@dnd-kit` ve Tailwind yerine tamamen saf (Vanilla) CSS.
-- **`ux-expert.md` (UX Uzmanı):** Tasarım sistemini zorunlu kıldı. Kırık beyaz arka planlar (`#FAFAFA`), pastel renkler ve "kağıt" hissini vermek için ince gri (`#E0E0E0`) sınır çizgileri.
-- **`dev.md` ve `qa.md`:** Geliştirme standartlarını ve test süreçlerini belirledi.
-
-Tek bir satır kod yazmadan önce yapay zekaya verdiğimiz ilk talimat şuydu: *"BMAD dosyalarını oku ve analiz et."* Bu, yapay zekayı kendi kısıtlamalarını okumaya ve elindeki görev için uygun personayı benimsemeye zorladı.
+Bu yazıda, BMAD yönteminin ne olduğunu, Tweek.so esintili ultra-minimalist bir haftalık planlayıcı olan **Vela**'yı bu yöntemle nasıl sıfırdan inşa ettiğimizi ve sizin de kendi AI-First (Yapay Zeka Odaklı) projelerinizi nasıl ustaca yönetebileceğinizi adım adım inceleyeceğiz.
 
 ---
 
-## Vela'yı Geliştirme Yolculuğu
+## Yapay Zekaya "Şapka" Taktırmak: BMAD Yöntemi Nedir?
 
-Vela, devasa ve karmaşık tek bir prompt ile inşa edilmedi. 17 farklı Epic'ten oluşan disiplinli, çevik (agile) bir yaşam döngüsüyle adım adım örüldü. Hikaye üç ana faza ayrılıyordu:
+Yapay zekaya doğrudan kod yazdırmaya çalıştığınızda, ondan aynı anda bir **Ürün Sahibi (Product Owner)**, **Proje Yöneticisi (Project Manager)**, **Yazılım Mimarı (Software Architect)** ve **Geliştirici (Developer)** olmasını istersiniz. Çoğu LLM bu bilişsel yükün altında ezilir.
 
-### Faz 1: Temellerin Atılması (Epic 1-5)
-İşe en temel gereksinimlerle başladık. Mimar (Architect) persona, Vite + React kurulumunu dikte etti. Başlangıçta yapay zeka, karmaşık kütüphaneler kullanmaya meyilliydi, ancak `architect.md` dosyası onu saf bir 7 günlük flexbox ızgarası (grid) oluşturmaya yönlendirdi. 
+BMAD (Business, Management, Architecture, Development), bu kaosu ortadan kaldıran basit ama dahice bir çerçevedir. Projenizin ana dizinine yerleştirdiğiniz `.md` (Markdown) tabanlı "persona" dosyalarıyla, yapay zekanın sadece o anki rolüne odaklanmasını sağlarsınız. 
 
-Ardından görevlerin günler arasında sürüklenip bırakılabilmesi için `@dnd-kit` entegrasyonu yapıldı. `ux-expert.md` dosyamız "kağıt benzeri estetik" zorunluluğu getirdiği için, yapay zeka ağır alt gölgeler (drop shadows) veya jenerik Bootstrap stilleri kullanmaktan kaçındı; bunun yerine çizgili defter yaprağını taklit eden `1px solid` alt kenarlıklar kullandı.
+- **Business (İş / Vizyon):** `po.md` (Product Owner) ve `ux-expert.md`. Uygulamanın *ne* olduğunu ve *nasıl* hissettirmesi gerektiğini tanımlar.
+- **Management (Yönetim):** `pm.md` (Project Manager) ve `sm.md` (Scrum Master). Epic'leri, hikayeleri (stories) ve proje durumunu (task.md) takip eder.
+- **Architecture (Mimari):** `architect.md` ve `analyst.md`. Kullanılacak teknolojileri (Tech Stack) ve veri akışını kilitler.
+- **Development (Geliştirme):** `dev.md` ve `qa.md`. Kodlama standartlarını ve test süreçlerini belirler.
 
-### Faz 2: Temel İşlevsellik ve Mantık (Epic 6-10)
-Görünüm oturduktan sonra, verilerin kalıcılığına ve detaylı düzenleme özelliklerine ihtiyacımız vardı.
-- **Yerel Depolama (Local Storage):** Mimar persona, durumu tarayıcının yerel deposuyla senkronize eden sağlam bir `useTasks.js` hook'u (kancası) yazılmasını sağladı.
-- **Zengin Metin Editörü:** Kullanıcıların görevlerin içine uzun notlar yazabilmesi için `@tiptap/react` kullanılarak şık bir açılır pencere (modal) entegre edildi.
-- **Otomatik Devretme (Automatic Rollover):** Uygulamanın en can alıcı özelliklerinden biri buydu. Ürün Sahibi (PO) persona, geçmiş günlerde kalan ve tamamlanmamış görevlerin unutulmamasını, uygulama açıldığında otomatik olarak "Bugün" (Today) sütununa taşınmasını talep etti. Yapay zeka bu mantığı, uygulama başlatılırken çalışan zarif bir algoritma ile kusursuzca uyguladı.
-
-### Faz 3: "Tweek" Dokunuşu ve İnce Ayarlar (Epic 11-17)
-BMAD yönteminin gerçek gücü bu aşamada ortaya çıktı. Amacımız, Tweek.so'nun o inanılmaz tatmin edici, mikro etkileşimlerle dolu arayüzünü (UI) kopyalamaktı. Yapay zekaya basitçe "Bunu Tweek'e benzet" demek yerine, her bir UI ince ayarı için spesifik Uygulama Planları (Implementation Plans) oluşturduk ve BMAD artefaktlarımızı güncelledik:
-
-1. **Görünmez Tamamlama (Hover Interactions):** Geleneksel, sıkıcı HTML onay kutularını (checkbox) tamamen kaldırdık. Sadece görevin üzerine gelindiğinde (`opacity: 1` ile) yavaşça beliren minimalist bir tik işareti ekledik.
-2. **Renkli Buton Görevler:** Kullanıcıların görevleri pastel renklerle vurgulayabilmesini istedik. UX persona, bu renkli görevlerin sıradan metin satırları gibi görünmemesi gerektiğini, alt çizginin kaldırılarak onlara köşeleri yuvarlatılmış (`border-radius: 6px`) özel "hap" (pill) butonlar görünümü verilmesini sağladı.
-3. **İstiflenmiş Hafta Sonu ve Sınırsız Sütunlar:** Pazartesi'den Cuma'ya kadar olan iş günlerine daha fazla yatay okuma alanı sağlamak için 7 günlük diziyi böldük. Hafta içi günleri kendi geniş sütunlarına sahip olurken, Cumartesi ve Pazar 6. sütunda dikey olarak üst üste istiflendi. Ardından, sütunlar arasındaki tüm dikey çizgileri (border) kaldırarak, sınırları olmayan, tertemiz ve özgür bir ızgara görünümü yarattık.
-4. **Akordeon Genişleme:** Tamamen saf CSS flex geçişleri (transitions) kullanarak, fareyle herhangi bir gün sütununun üzerine gelindiğinde o sütunun esneyerek (`flex: 1.5`) genişlemesini ve kesilmiş (truncated) görev metinlerini tam olarak göstermesini sağladık.
-
-Proje Yöneticisi (PM) persona bu görevleri Epic 11'den 17'ye kadar titizlikle takip ettiği için, yapay zeka neyin tamamlandığını ve sırada ne olduğunu asla unutmadı.
+AI bir özellik eklemeden önce bu dosyaları okur ve kendi kendine şunu sorar: *"Bir mimar olarak bu koda nasıl yaklaşmalıyım? Bir UX uzmanı olarak bu butonu nasıl tasarlamalıyım?"*
 
 ---
 
-## Vela'yı Kendi Başınıza Nasıl Çoğaltırsınız: Adım Adım Rehber
+## Gerçek Dünya Vakası: Vela'nın Doğuşu
 
-Eğer bir yapay zeka kodlama asistanı ve BMAD yöntemini kullanarak Vela'yı kendiniz inşa etmek isterseniz, aşağıdaki pratik adımları takip edebilirsiniz.
+Vela, gereksiz özelliklerden arındırılmış, "kağıt" hissi veren, minimalist bir haftalık planlayıcı vizyonuyla ortaya çıktı. BMAD yöntemini kullanarak onu 17 Epic'ten oluşan çevik (agile) bir sprint ile geliştirdik.
 
-### 1. Adım: Proje Dosyalarının Kurulumu
-Hiç kod yazmadan önce proje dizininizi oluşturun ve BMAD personalarını yerleştirin.
+### 1. Vizyonun ve Mimarinin Kilitlenmesi (Epic 1-5)
+Hiç kod yazdırmadan önce, yapay zekaya BMAD dosyalarını oluşturttuk. **Architect** persona; Vite, React 18, `@dnd-kit` ve Vanilla CSS'i zorunlu kıldı (Tailwind kullanmak kolaya kaçmaktı, saf CSS ile sınırları zorlamak istedik). **UX Expert** persona ise "kırık beyaz arka plan (`#FAFAFA`), pastel renkler ve katı bir minimalizm" kuralını koydu. Bu sayede yapay zekanın arayüze alakasız gölgeler (drop-shadows) veya jenerik UI kitleri eklemesinin önüne geçtik.
+
+### 2. Çekirdek Mühendislik (Epic 6-10)
+Görünüm oturduğunda mantığa geçtik. **Mimar**, yerel depolama (`localStorage`) ile senkronize çalışan sağlam bir `useTasks.js` state hook'u tasarladı. Görev detayları için `@tiptap/react` kullanılarak zengin bir metin editörü entegre edildi. 
+
+En zevkli kısım ise **Ürün Sahibinin (PO)** müdahalesiydi: *"Geçmişteki tamamlanmamış görevler asla unutulmamalı, otomatik olarak 'Bugün' sütununa devredilmeli."* AI bu mantığı, uygulama başlatılırken çalışan zarif bir döngü ile tek seferde çözdü.
+
+### 3. Mikro-Etkileşimler ve Tweek Estetiği (Epic 11-17)
+Projeyi "iyi"den "mükemmel"e taşıyan yer burasıydı. Sıradan checkbox'ları tamamen kaldırdık ve yerine sadece "hover" durumunda beliren, minimalist tamamlama butonları ekledik. Renkli görevleri, standart defter çizgilerinden kurtarıp `border-radius: 6px` ile özel "hap" (pill) butonlara dönüştürdük.
+
+En zorlu CSS görevi ise **"Sınırsız Izgara (Boundless Grid)"** ve **"İstiflenmiş Hafta Sonu"** tasarımlarıydı. 7 günlük diziyi 6 sütuna indirgedik. Cumartesi ve Pazar aynı sütunu (50/50) paylaştı. Gelişmiş CSS Flexbox geçişleriyle, imleçle (hover) herhangi bir sütunun üzerine gelindiğinde, sütunun akordeon gibi esneyerek genişlemesini (`flex: 1.5`) sağladık. 
+
+**Proje Yöneticisi (PM)** persona tüm bu karmaşık DOM manipülasyonlarını 11. Epic'ten 17. Epic'e kadar satır satır takip ettiği için yapay zeka hiçbir zaman bağlamı (context) kaybetmedi.
+
+---
+
+## BMAD ile Kodlamaya Başlamak İçin Pratik Rehber
+
+BMAD felsefesini anladığımıza göre, şimdi ellerimizi kirletelim. İşte kendi AI projenizi (örneğin Vela'yı) sıfırdan kurmanız için adım adım bir rehber ve en iyi pratikler.
+
+### 1. Araç Seçimi (LLM & IDE)
+BMAD çerçevesi, derin bağlam penceresi (context window) ve yüksek mantık yürütme yeteneği gerektirir. 
+- **LLM Tavsiyesi:** Mimari kararlar ve karmaşık refactor işlemleri için **Claude 3.5 Sonnet** şu an pazarın tartışmasız lideri. Hızlı prototipleme için **GPT-4o**, Google ekosistemine entegre çalışıyorsanız **Gemini 1.5 Pro** harika alternatiflerdir.
+- **IDE Tavsiyesi:** VS Code veya WebStorm kullanabilirsiniz, ancak yapay zekayı doğrudan IDE'nizin içine gömen **Cursor** veya **Windsurf** gibi yeni nesil editörler BMAD dosyalarını bağlama dahil etmede inanılmaz derecede başarılıdır.
+
+### 2. Proje Kurulumu ve Personaların Yaratılması
+Öncelikle projenizin iskeletini ve BMAD personalarını oluşturun. Terminalinize şu komutları girin:
 
 ```bash
-# Proje dizinini oluşturun
-mkdir Vela
-cd Vela
-
-# BMAD persona dizinini oluşturun
-mkdir .bmad-core
-mkdir .bmad-core/agents
-
-# Persona dosyalarını oluşturun (bunların içini yapay zekanıza doldurtacaksınız)
-touch .bmad-core/agents/po.md
-touch .bmad-core/agents/pm.md
-touch .bmad-core/agents/architect.md
-touch .bmad-core/agents/ux-expert.md
-touch .bmad-core/agents/dev.md
-```
-
-*İpucu: Geliştirmeye başlamadan önce yapay zekanıza "BMAD Uzmanı (BMAD Master)" olarak davranmasını söyleyin ve minimalist bir haftalık planlayıcı için bu dosyaları kesin ve katı kurallarla doldurmasını isteyin.*
-
-### 2. Adım: BMAD Projesinin Yüklenmesi
-Personalar hazır olduktan sonra, yapay zekanıza uygulamanın iskeletini kurması için **Mimar (Architect)** ve **Geliştirici (Developer)** olarak hareket etmesi talimatını verin.
-
-```bash
-# Mevcut dizinde bir Vite React projesi başlatın
+mkdir vela-app && cd vela-app
 npx -y create-vite@latest ./ --template react
 
-# Mimar persona tarafından istenen bağımlılıkları yükleyin
-npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities
-npm install @tiptap/react @tiptap/starter-kit @tiptap/extension-placeholder
-npm install lucide-react # Minimalist ikonlar için
+mkdir -p .bmad-core/agents
+touch .bmad-core/agents/po.md \
+      .bmad-core/agents/pm.md \
+      .bmad-core/agents/architect.md \
+      .bmad-core/agents/ux-expert.md \
+      .bmad-core/agents/dev.md
 ```
 
-### 3. Adım: Vela Uygulamasını Geliştirme ve Derleme
-Artık BMAD dosyalarını okutarak yapay zekayı geliştirme yaşam döngüsü boyunca Epic'ler üzerinden adım adım yönlendirebilirsiniz.
+Sonra yapay zekanıza ilk ve en önemli prompt'u verin:
+> *"Sen bir BMAD Uzmanısın. Minimalist, kağıt hissi veren, haftalık bir planlayıcı (Vela) geliştiriyoruz. `.bmad-core/agents/` içindeki markdown dosyalarını benim için doldur. Ürün vizyonunu, kullanılacak teknolojileri (Vite, dnd-kit, Tiptap) ve katı tasarım kurallarını (sıfır dikey kenarlık, pastel renkler) bu dosyalara kaydet."*
 
-1. **Yapay Zekayı Yönlendirin (Prompt):** *"`.bmad-core/agents/` içindeki BMAD dosyalarını oku. Proje Yöneticisi (PM) olarak hareket et ve Epic'lere dayanarak bir `task.md` listesi oluştur. Ardından, Geliştirici (Dev) olarak Epic 1'i uygulamaya başla."*
-2. **İterasyon Yapın:** Her bir arayüz değişikliği için yapay zekayı bir "Uygulama Planı (Implementation Plan)" hazırlamaya zorlayın. Örneğin: *"Sınırsız bir ızgara oluşturmak için sütunlar arasındaki dikey çizgileri kaldırmak istiyoruz. İlk olarak UX Uzmanı olarak hareket et ve tasarım kurallarını güncelle. Ardından CSS değişikliklerini uygula."*
-3. **Derleyin ve Test Edin:** Vite'in geliştirme sunucusunu kullanarak uygulamayı sürekli olarak test edin.
-   
-```bash
-# Özellikleri canlı olarak test etmek için yerel geliştirme sunucusunu çalıştırın
-npm run dev
+### 3. Yapay Zeka Destekli Projeler İçin Git İpuçları (Git Tips)
+Yapay zeka çok hızlı kod üretir. Eğer versiyon kontrolünü iyi yapmazsanız, bozulan bir özelliği geri getirmek kabusa dönüşür.
+- **Epic Bazlı Commit'ler:** Yapay zekaya asla "Her şeyi tek seferde yap" demeyin. Her Epic veya Story bittiğinde mutlaka commit atın. *(Örn: `git commit -m "Epic 6: Rich Text Modal entegrasyonu tamamlandı"`)*
+- **Prompt'ları Commit Mesajına Ekleyin:** Hangi prompt'un hangi kodu ürettiğini hatırlamak için, kritik commit mesajlarının açıklama kısmına AI'a verdiğiniz prompt'u not düşün.
+- **Deneysel Branch'ler:** Yapay zekadan riskli bir refactor (örneğin layout yapısını tamamen değiştirmek) istiyorsanız, bunu `main` dalında yapmayın. `git checkout -b refactor/grid-layout` diyerek güvenli bir alanda çalışın.
 
-# Uygulamanın tüm özellikleri tamamlandığında, canlı ortam için derleyin (build)
-npm run build
-```
+### 4. Yapay Zekayı Yönetmek İçin İnşa İpuçları (Building Tips)
+- **Implementasyon Planları İsteyin:** Yapay zekadan doğrudan kod yazmasını istemeyin. *"Önce 'implementation_plan.md' adında bir dosya oluştur, yapacağın değişiklikleri orada anlat ve benden onay bekle"* deyin. Onayladıktan sonra kodu yazdırmaya başlayın.
+- **Mikro-Görevlendirme:** "Uygulamayı güzelleştir" korkunç bir prompt'tur. Bunun yerine, "UX Uzmanı olarak hareket et, gün başlıklarının altına `3px solid` kalınlığında, koyu gri bir ayırıcı çizgi ekle ve kenar boşluklarını (margins) daraltarak daha kompakt bir görünüm elde et" deyin.
 
 ---
 
-## Yapay Zeka ile Kodlama İçin Temel Çıkarımlar
+## Sonuç: Orkestra Şefi Sizsiniz
 
-Claude, ChatGPT veya Google'ın gelişmiş kodlama ajanları (agents) gibi araçlar kullanıyorsanız, Vela projesinden edindiğimiz şu üç altın kuralı asla unutmayın:
+Yapay zeka, yazılım mühendisliğini öldürmüyor; aksine onu yeniden tanımlıyor. Artık sadece kod yazan kişiler (coder) değiliz; bizler sistem tasarlayan, vizyon belirleyen ve farklı "yapay zeka personalarından" oluşan bir orkestrayı yöneten şefleriz (**BMAD Orchestrators**).
 
-1. **Yapay Zekanın Doğaçlama Yapmasını Engelleyin:** Bir Ürün Gereksinimleri Belgesi (`PRD.md`) yazın ve yapay zekayı kodlamaya başlamadan önce bunu okumaya zorlayın. Hedefin dışına çıkmasına asla izin vermeyin.
-2. **Sorumlulukları Ayrıştırın:** BMAD personalarını kullanın. Bir arayüz (UI) değişikliği istiyorsanız, yapay zekaya şunu söyleyin: *"Önce UX Uzmanı olarak hareket et, spesifikasyonları güncelle; ardından Geliştirici olarak hareket edip kodu yaz."*
-3. **Mikro-Epic'ler Yaratın:** Arayüz güncellemelerinizi çok küçük Epic'lere bölün. Vela'yı yaparken, sadece "gün başlığı çizgisini kalınlaştırmak" için bile özel bir Epic oluşturduk. Bu aşırı detaycılık ve parçalara ayırma, yapay zekadan piksel mükemmelliğinde sonuçlar almanızı garanti eder.
+BMAD çerçevesi, LLM'lerin en büyük zayıflığı olan "odak ve bağlam kaybını" sistematik bir avantaja dönüştürüyor. Vela projesi, bu metodolojinin doğru uygulandığında ortaya ne kadar temiz, ölçeklenebilir ve profesyonel ürünler çıkarabileceğinin sadece küçük bir kanıtı.
 
-### Sonuç
-Bugün Vela; sürükle-bırak özelliklerine, zengin metin düzenleyicisine ve karmaşık flexbox mikro animasyonlarına sahip, ışık hızında çalışan, inanılmaz derecede güzel ve duyarlı (responsive) bir haftalık planlayıcı. Üstelik bu uygulamanın her bir satırı, BMAD çerçevesi sayesinde kendi sınırları içinde kalarak mükemmel bir iş çıkaran yapay zeka tarafından yazıldı.
-
-*BMAD yöntemini bir sonraki projenizde uygulamayı deneyin. Yapay zekanızın nasıl sıradan bir 'junior kodlayıcıdan', birbiriyle senkronize çalışan tam donanımlı bir yazılım mühendisliği ekibine dönüştüğüne inanamayacaksınız.*
+Bir sonraki projenizde IDE'nizi açtığınızda yapay zekaya doğrudan kod yazdırmayın. Ona önce kim olması gerektiğini söyleyin. Sonuçlara inanamayacaksınız.
