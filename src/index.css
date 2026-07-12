@@ -1,0 +1,330 @@
+:root {
+  /* Paper Theme Palette */
+  --bg-color: #FAFAFA;
+  --text-primary: #222222;
+  --text-secondary: #888888;
+  --border-color: #E0E0E0;
+  --accent-color: #FFF9C4;
+  --completed-color: #A0A0A0;
+
+  /* Pastel Task Colors */
+  --color-yellow: #FFF9C4;
+  --color-blue: #E3F2FD;
+  --color-pink: #F8BBD0;
+  --color-green: #C8E6C9;
+  --color-purple: #E1BEE7;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0 2rem 0;
+}
+
+.month-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.week-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease;
+}
+
+.nav-btn:hover {
+  background-color: #F0F0F0;
+}
+
+/* Week Grid */
+.week-grid {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+/* Day Column */
+.day-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  transition: flex 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.day-column:hover,
+.day-column:focus-within {
+  flex: 1.5;
+}
+
+/* Removed first-child overrides as there are no borders */
+
+/* Stacked Weekend Column */
+.weekend-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  transition: flex 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.weekend-column:hover,
+.weekend-column:focus-within {
+  flex: 1.5;
+}
+
+/* Adjust nested day-columns inside weekend */
+.weekend-column .day-column {
+  /* No special overrides needed anymore for borders/padding */
+}
+
+/* Override horizontal expansion for vertical stacking */
+.weekend-column .day-column:hover,
+.weekend-column .day-column:focus-within {
+  flex: 1; 
+}
+
+/* Horizontal divider between Saturday and Sunday */
+.weekend-column .day-column:first-child {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.weekend-column .day-column:last-child {
+  padding-top: 1rem;
+}
+
+.day-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--text-primary);
+}
+
+.day-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.day-date {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.day-date.today {
+  display: inline-block;
+  background-color: var(--accent-color);
+  padding: 0 0.25rem;
+  border-radius: 2px;
+}
+
+/* Task List */
+.task-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 100px;
+}
+
+/* Task Item */
+.task-item {
+  padding: 0.4rem 0;
+  cursor: grab;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid var(--border-color);
+  background-color: transparent;
+}
+
+.task-item:hover {
+  background-color: #F5F5F5;
+  border-radius: 4px;
+}
+
+.task-item.color-yellow,
+.task-item.color-blue,
+.task-item.color-pink,
+.task-item.color-green,
+.task-item.color-purple {
+  border-bottom: none;
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.task-item.color-yellow { background-color: var(--color-yellow); }
+.task-item.color-blue { background-color: var(--color-blue); }
+.task-item.color-pink { background-color: var(--color-pink); }
+.task-item.color-green { background-color: var(--color-green); }
+.task-item.color-purple { background-color: var(--color-purple); }
+
+.task-item:active {
+  cursor: grabbing;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-complete-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.task-item:hover .task-complete-btn {
+  opacity: 1;
+}
+
+.task-complete-btn:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-secondary);
+}
+
+.task-item.completed .task-complete-btn {
+  opacity: 1;
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.task-text {
+  font-size: 0.85rem;
+  outline: none;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--completed-color);
+}
+
+/* Print Styles */
+@media print {
+  .app-container {
+    padding: 0;
+    height: auto;
+  }
+  .week-nav {
+    display: none;
+  }
+  .day-column {
+    page-break-inside: avoid;
+  }
+}
+
+/* Someday Section */
+.someday-section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--border-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+}
+
+.someday-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.someday-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.someday-count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--border-color);
+  padding: 0.1rem 0.5rem;
+  border-radius: 12px;
+}
+
+.someday-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.someday-task-list .task-item {
+  /* Override the box styling to match the ruled paper aesthetic */
+  padding: 0.75rem 1rem;
+  min-width: 100%;
+}
+
+.someday-add-task {
+  border: none !important;
+  border-bottom: 1px dashed var(--border-color) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
