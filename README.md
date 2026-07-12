@@ -4,22 +4,24 @@ Hepimizin başına gelmiştir: Aklınızda harika bir uygulama fikri var, hemen 
 
 İlk 15-20 dakika her şey sihir gibi ilerler. Ekranda kodlar akar, butonlar yerleşir, işler yolundadır. Ancak birkaç ek özellik istemeye başladığınızda işin rengi değişir. Yapay zeka daha önce aldığınız mimari kararları unutur, CSS dosyaları arap saçına döner ve o güzelim proje bir anda "spagetti koda" dönüşür. Bir bakmışsınız, uygulamayı geliştirmeyi bırakmış, yapay zekanın saçmaladığı yerleri (halüsinasyonları) toparlamaya çalışıyorsunuz.
 
-Hadi itiraf edelim: Yapay zeka kod yazmayı çok kolaylaştırdı ama yazılım mimarisini ve disiplinini ortadan kaldırmadı. İşte tam bu noktada, AI destekli geliştirme süreçlerini bir kabus olmaktan çıkarıp profesyonel bir mühendislik sürecine dönüştüren o yöntem devreye giriyor: **BMAD (Business, Management, Architecture, Development).**
+Hadi itiraf edelim: Yapay zeka kod yazmayı çok kolaylaştırdı ama yazılım mimarisini ve disiplinini ortadan kaldırmadı. İşte tam bu noktada, AI destekli geliştirme süreçlerini bir kabus olmaktan çıkarıp profesyonel bir mühendislik sürecine dönüştüren o yöntem devreye giriyor: **BMad Metodu (Build More Architect Dreams).**
 
-Bu yazıda, BMAD'in ne olduğunu anlatacak ve bu yöntemi kullanarak sıfırdan geliştirdiğimiz Tweek.so benzeri minimalist planlayıcı **Vela**'yı nasıl ayağa kaldırdığımızı adım adım inceleyeceğiz. (Üstelik projenin tamamını GitHub'a açtık, yazının sonunda kodları nasıl kurcalayacağınızı da bulabilirsiniz!)
+Bu yazıda, BMad'in ne olduğunu anlatacak ve bu yöntemi kullanarak sıfırdan geliştirdiğimiz Tweek.so benzeri minimalist planlayıcı **Vela**'yı nasıl ayağa kaldırdığımızı adım adım inceleyeceğiz. (Üstelik projenin tamamını GitHub'a açtık, yazının sonunda kodları nasıl kurcalayacağınızı da bulabilirsiniz!)
 
 ---
 
-## Yapay Zekaya Şapka Taktırmak: Nedir bu BMAD?
+## Yapay Zekaya Şapka Taktırmak: Nedir bu BMad?
 
-Yapay zekaya doğrudan kod yazdırmaya kalktığınızda, ondan aynı anda hem **Ürün Sahibi (Product Owner)**, hem **Proje Yöneticisi (Project Manager)**, hem **Yazılım Mimarı (Architect)** hem de **Geliştirici (Developer)** olmasını istersiniz. En gelişmiş modeller bile bu kadar yükü aynı anda taşıyamaz; kolaya kaçıp kötü mimari kararlar alırlar.
+Yapay zekaya doğrudan kod yazdırmaya kalktığınızda, ondan aynı anda hem vizyoner bir ürün sahibi, hem titiz bir proje yöneticisi, hem mimar hem de geliştirici olmasını istersiniz. En gelişmiş modeller bile bu kadar yükü aynı anda taşıyamaz; kolaya kaçıp kötü mimari kararlar alırlar.
 
-**BMAD**, bu rolleri projenizin içinde fiziksel olarak bölen, oldukça basit ama etkili bir çerçeve. Projenizin içine `.md` (Markdown) dosyaları açarak yapay zekaya farklı "personalar" atıyorsunuz:
+**BMad (Build More Architect Dreams)**, fikir aşamasından ajan tabanlı uygulamaya (agentic implementation) kadar tüm süreci kapsayan yapay zeka güdümlü bir geliştirme çerçevesidir (AI-driven development framework). Özelleştirilmiş AI ajanları, rehberli iş akışları ve akıllı planlama ile projenin karmaşıklığına adapte olur.
 
-- **Business (İş / Vizyon):** `po.md` (Product Owner) ve `ux-expert.md`. Uygulamanın ne olduğu ve nasıl görünmesi gerektiği burada yazar. 
-- **Management (Yönetim):** `pm.md` (Project Manager). Geliştirme süreçlerini (Epic'leri ve Task'ları) takip eder. Yapay zekanın birinci adımı bitirmeden beşinci adıma atlamasını engeller.
-- **Architecture (Mimari):** `architect.md`. Kullanılacak teknolojileri kilitler. *"React ve Vite kullanacaksın, Tailwind yok, sadece saf CSS!"* gibi katı kurallar buradadır.
-- **Development (Geliştirme):** `dev.md`. Kodlama standartlarını belirler.
+Pratikte BMad, projenizin içine `.md` (Markdown) dosyaları açarak yapay zekaya farklı "personalar" ve görevler atamanızı sağlar:
+
+- **Ürün Vizyonu ve Tasarım:** `po.md` (Product Owner) ve `ux-expert.md`. Uygulamanın ne olduğu ve nasıl görünmesi gerektiği burada yazar. 
+- **Yönetim ve İş Akışları:** `pm.md` (Project Manager). Geliştirme süreçlerini (Epic'leri ve Task'ları) takip eder. Yapay zekanın birinci adımı bitirmeden beşinci adıma atlamasını engeller.
+- **Mimari:** `architect.md`. Kullanılacak teknolojileri kilitler. *"React ve Vite kullanacaksın, Tailwind yok, sadece saf CSS!"* gibi katı kurallar buradadır.
+- **Geliştirme:** `dev.md`. Kodlama standartlarını belirler.
 
 Böylece yapay zeka bir kod yazmadan önce bu dosyaları okur ve şunu düşünür: *"Bir mimar olarak bu yapıya nasıl yaklaşmalıyım? Bir UX uzmanı olarak bu tasarımı nasıl çizerim?"*
 
