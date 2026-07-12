@@ -16,6 +16,13 @@ What makes this project interesting isn't just the app itself, but *how* it was 
 
 If you want the full write-up on why LLMs tend to drift on larger builds and how persona-based context files solve that, see [How It Was Built](#how-it-was-built) below.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/vela-week-view.png" alt="Vela weekly grid view" width="49%" />
+  <img src="docs/screenshots/vela-task-detail.png" alt="Vela task detail view" width="49%" />
+</p>
+
 ## Features
 
 - 📋 **Weekly grid** — a clean, borderless 7-day layout with a stacked weekend column to give weekdays more horizontal room
